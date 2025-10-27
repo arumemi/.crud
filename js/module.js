@@ -1,49 +1,35 @@
-const produtdb = (dbname, table) =>{
+const productdb = (dbname, table) =>{
 
+   const db = new Dexie(dbname);
+   db.version(1).stores(table);
+   db.open();
 
-
-const db = new Dexie(dbname)
-db.version(1).stores(table);
-db.open();
-
-/*
-const productdb = () => {
-   //create database
-   const db = new Dexie('myDb');
-   db.version(1).stores({
-   friends:`name, age`
-*/
-return db;
+   return db;
 }
 //insert functions
 const bulkcreate =(dbtable,data)=>{ 
    let flag = empty(data);
    if(flag){
-      
       dbtable.bulkAdd([data]);
-      console.log("data addes successfully...")
+      console.log("Dados adicionados com sucesso...")
    }else{
       console.log("OBJECT not added")
    }
    return flag;
-   
 }
 
-//chect textbox validation
-
-const empty = Object =>{
-   let flag = false;
-   
-   for(const value in Object){ 
-      if(Object[value] != "" && Object.hasOwnProperty(value)){
-         flag = true;
-      }else{
-         flag = false
+// check textbox validation: return true only if ALL fields are non-empty
+const empty = obj =>{
+   for(const key in obj){ 
+      if(Object.prototype.hasOwnProperty.call(obj, key)){
+         if(String(obj[key]).trim() === ""){
+            return false;
+         }
       }
-      }
-      return flag;
+   }
+   return true;
 }
-export default produtdb;
+export default productdb;
 export{
    bulkcreate
 }

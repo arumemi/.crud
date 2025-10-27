@@ -1,6 +1,6 @@
 import productdb, { 
    bulkcreate
-}from"./module.js";
+} from "./module.js";
 
 let db = productdb("productdb",{
    products:`++id, name, seller,price`
@@ -31,8 +31,22 @@ btncreate.onclick = (event) =>{
 
      
    });
-    console.log(flag)
+    //console.log(flag)
     proname.value = "";
     seller.value = "";
     price.value = "";
+}
+
+const getData = () =>{
+   let index = 0;
+   let object = {};
+   // removed accidental recursive call to getData()
+   // use promises to get count and iterate records
+   db.products.count().then(count =>{
+      if(count){
+         db.products.toArray().then(arr =>{
+            arr.forEach(table => console.log(table));
+         })
+      }
+   }).catch(err => console.error(err));
 }
