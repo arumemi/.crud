@@ -1,7 +1,38 @@
-body {
+/*body {
   font-family: Arial, sans-serif;
   background: #f4f4f4;
   margin: 0;
   padding : 0;
+*/
+
+.container{
+  
+  margin-top: 35px;
+   text-align: center;
 
 }
+.d-flex{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.d-flex input{
+  margin:.9em 0em;
+
+}
+.d-flex button{
+  margin: 1.5em .6em;
+  padding: 3em, 2.4em;
+}
+.container table{
+  margin: 1em 10em;
+}
+table .btnedit{
+  color: rgb(54, 99, 54);
+  cursor: pointer;
+}
+table .btntrash{
+  color: red;
+   cursor: pointer;
+}
+ 

@@ -7,17 +7,101 @@
   <link rel="stylesheet" href="stylee.css" />
 
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+  <script src="https://kit.fontawesome.com/929fed1330.js" crossorigin="anonymous"></script>
 </head>
 <body>
-    <div class="container text-center">
-       <h1 class="bg-light py-4 text-info"><i class="fa-solid fa-plug"></i>Loja de Eletronico</h1>
+    <div class="container ">
+       <h1 class="bg-light py-4 text-info"><i class="fa-solid fa-plug"></i> Loja de Eletronico</h1>
     </div>
-   
+      <div class="d-flex">
+        <form class="w-50">
+          <input type="text"  id="userid" class="form-control" readonly placeholder="Identidade" autocomplete="off"/>
+           <input type="text"  id="proname" class="form-control" placeholder="Nome Do Produto"/>
 
-   
+           <div class="row">
+            <div class="col">
+              <input type="text"  id="seller" class="form-control m-0" placeholder="Vendedor"/>
+            </div>
+            <div class="col">
+            <input type="text"  id="Price" class="form-control m-0" placeholder=" Preço"/>
 
+            </div>
     
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
-  <script src="index.js"></script>
+           </div> 
+        </form>
+      </div>
+
+
+             <!--Create, Update, Read and Delete btn-->
+
+          <div class="d-flex">
+            <button class="btn btn-success" id="btn-create">CREATE</button>
+            <button class="btn btn-warning" id="btn-read">READ</button> 
+            <button class="btn btn-primary" id="btn-update"> UPDATE</button>
+           
+            <button class="btn btn-danger" id="btn-delete">DELETE ALL</button>
+          </div>
+
+          <!--Table from boostrap-->
+
+          <div class="container d-flex">
+          <table class="table">
+  <thead>
+    <tr>
+      <th scope="col">Identidade</th>
+      <th scope="col">Produto</th>
+      <th scope="col">Vendedor</th>
+      <th scope="col">Preço</th>
+      <th scope="col">Editar</th>
+      <th scope="col">Excluir</th>
+    </tr>
+  </thead>
+  <tbody class="table-group-divider">
+    <tr>
+      <th scope="row">1</th>
+      <td>Arame</td>
+      <td>Otto</td>
+      <td>R$ 5.89</td>
+      <td><i class="fa-solid fa-user-pen btnedit" ></i></td>
+      <td><i class="fa-solid fa-trash btntrash"></i></td>
+
+    </tr>
+    <tr>
+      <th scope="row">2</th>
+      <td>Jacob</td>
+      <td>Thornton</td>
+      <td>@fat</td>
+       <td><i class="fa-solid fa-user-pen btnedit" ></i></td>
+      <td><i class="fa-solid fa-trash btntrash"></i></td>
+    </tr>
+    <tr>
+      <th scope="row">3</th>
+      <td>John</td>
+      <td>Doe</td>
+      <td>@social </td>
+       <td><i class="fa-solid fa-user-pen btnedit" ></i></td>
+      <td><i class="fa-solid fa-trash btntrash"></i></td>
+    </tr>
+  </tbody>
+</table>
+          </div>
+
+
+
+   
+
+             
+
+              <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+            
+            <!--dexie api-->
+
+          <script src="https://cdnjs.cloudflare.com/ajax/libs/dexie/4.2.0/dexie.js" integrity="sha512-8N+fgFSGxz9cNAOugwF15HbFoXIraGMFUmjY5Mi9snfRJiN5zgdhUbydprHgL3BybBGCNMApg5n8cLIub6WaMg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+              <!--bootstrep-->
+          <script src="https://cdnjs.cloudflare.com/ajax/libs/dexie/4.2.0/dexie.min.js" ></script>
+
+         <script type="module" src="./js/main.js"></script>
+          
 </body>
 </html>
