@@ -29,7 +29,50 @@ const empty = obj =>{
    }
    return true;
 }
+
+//get data from the data base
+
+const getData = (dbtable, fn) =>{
+   let index = 0;
+   
+   // use promises to get count and iterate records
+   dbtable.count().then(count =>{
+      if(count){
+         dbtable.each(table => {
+            const obj = sortobj(table);
+            fn(obj, index++);
+         });
+      }else{
+         fn(null);
+      }
+   }).catch(err => {
+      console.error(err);
+      fn(null);
+   });
+}
+//sort objects
+
+const sortobj = record =>{
+   return {
+      id: record.id,
+      name: record.name,
+      seller: record.seller,
+      price: record.price
+   };
+}
+//creating a dynamic element
+
+const creatEle =(tagname, appendTo, fn)=>{
+   const element = document.createElement(tagname);
+   if(appendTo)appendTo.appendChild(element);
+      if(fn)fn(element);
+
+}
+
+
 export default productdb;
-export{
-   bulkcreate
+export {
+   bulkcreate,
+   getData,
+   creatEle
 }
